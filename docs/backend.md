@@ -43,6 +43,7 @@ endpoint (the Authorize button signs in).
 | `GET /api/v1/workouts/{id}` | user | One workout and its sets |
 | `GET /api/v1/stats` | user | Sets and reps per exercise, and reps per day |
 | `GET /health` | anyone | Is the API up and can it reach the database |
+| `GET /health/live` | anyone | Is the API up, without touching the database (for Render and Docker, so Neon can sleep) |
 | `WS /api/v1/live` | user | A WebSocket with your new events, as they arrive |
 
 How events work:

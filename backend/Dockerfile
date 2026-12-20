@@ -22,7 +22,7 @@ USER app
 ENV PORT=8000
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=3s --start-period=30s \
-    CMD python -c "import os, urllib.request as u; u.urlopen('http://localhost:%s/health' % os.environ['PORT'])"
+    CMD python -c "import os, urllib.request as u; u.urlopen('http://localhost:%s/health/live' % os.environ['PORT'])"
 
 # Bring the database up to date, get the demo account ready (if that fails,
 # the API still starts), then serve. --proxy-headers: behind a host's proxy,
