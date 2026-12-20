@@ -1,8 +1,27 @@
+import pytest
+
 from conftest import sign_up
+from easyweight_api.db import get_db
 
 
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
+
+
+def test_live_health_doesnt_use_the_database(client):
+    def no_database():
+        raise AssertionError("the live check must not open a database session")
+
+    overrides = client.app.dependency_overrides
+    previous = overrides[get_db]
+    overrides[get_db] = no_database
+    try:
+        assert client.get("/health/live").json() == {"status": "ok"}
+        # and the database check still uses it
+        with pytest.raises(AssertionError):
+            client.get("/health")
+    finally:
+        overrides[get_db] = previous
 
 
 def test_register_device_returns_token_once(client, user):

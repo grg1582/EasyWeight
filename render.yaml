@@ -18,7 +18,9 @@ services:
     region: frankfurt
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
-    healthCheckPath: /health
+    # Not /health: that one queries the database, and checking it every few
+    # seconds kept Neon awake until the free compute hours ran out
+    healthCheckPath: /health/live
     buildFilter:
       paths: ["backend/**"]
     envVars:
